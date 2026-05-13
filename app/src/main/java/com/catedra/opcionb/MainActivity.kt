@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
 
                 // Disparamos el Intent
                 val intent = Intent(this, ResumenActivity::class.java).apply {
-                    putExtra("INPUT_SENTIMINETO", sentimiento)
+                    putExtra("INPUT_SENTIMIENTO", sentimiento)
                 }
                 startActivity(intent)
 

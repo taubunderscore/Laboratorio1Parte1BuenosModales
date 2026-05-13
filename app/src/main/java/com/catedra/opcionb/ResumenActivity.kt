@@ -1,5 +1,6 @@
 package com.catedra.opcionb
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -39,6 +40,10 @@ class ResumenActivity : AppCompatActivity() {
         binding.tvEmojiOut.text=emoji
         binding.textoSentimientoOut.text=textoOut
 
-
+    binding.buttonVolver.setOnClickListener{
+        val intent = Intent(this, MainActivity::class.java)
+        startActivity(intent)
+        finish() //mato la activiy de resumen
+    }
     }
 }

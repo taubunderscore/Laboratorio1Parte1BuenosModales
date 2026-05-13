@@ -10,20 +10,26 @@
 
 
     <androidx.appcompat.widget.Toolbar
-
         android:id="@+id/toolbar"
-        android:layout_width="0dp"
+        android:layout_width="409dp"
         android:layout_height="wrap_content"
         android:background="?attr/colorPrimary"
         android:minHeight="?attr/actionBarSize"
         android:theme="?attr/actionBarTheme"
-        app:title="@string/buenos_modales"
-        app:titleTextColor="@android:color/black"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.0"
-        tools:layout_editor_absoluteX="1dp"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints">
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/buenos_modales"
+            android:textColor="@android:color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+    </androidx.appcompat.widget.Toolbar>
     <TextView
         android:id="@+id/tvPregunta"
         android:layout_width="0dp"
@@ -105,7 +111,7 @@
             android:buttonTint="@color/design_default_color_primary"
             android:drawableStart="@android:drawable/btn_radio"
             android:padding="16dp"
-            android:text="Regular\nFue un mal dia"
+            android:text="Mal\nFue un mal dia"
             android:textColor="@color/radio_text_color"
             android:textSize="16sp" />
     </RadioGroup>

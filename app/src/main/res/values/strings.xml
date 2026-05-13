@@ -7,4 +7,5 @@
     <string name="emoji_excelente">&#x1F60A;</string>
     <string name="emoji_mal">&#x2639;</string>
     <string name="textoAgradecimiento">Gracias por registrar tu estado de ánimo</string>
+    <string name="volver">Resumen de sentimientos\n</string>
 </resources>
