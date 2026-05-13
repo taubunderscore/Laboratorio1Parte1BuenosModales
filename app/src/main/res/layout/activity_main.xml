@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+
+
+    <androidx.appcompat.widget.Toolbar
+
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorPrimary"
+        android:minHeight="?attr/actionBarSize"
+        android:theme="?attr/actionBarTheme"
+        app:title="@string/buenos_modales"
+        app:titleTextColor="@android:color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0"
+        tools:layout_editor_absoluteX="1dp"
+        tools:ignore="MissingConstraints" />
+
+    <TextView
+        android:id="@+id/tvPregunta"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+
+        android:layout_marginTop="76dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/como_te_sentis"
+        android:textColor="#FFFFFF"
+
+        android:textSize="24sp"
+        android:textStyle="bold"
+
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.666"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+
+    <RadioGroup
+        android:id="@+id/radioContenedor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="68dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvPregunta">
+
+
+        <RadioButton
+            android:id="@+id/rbExcelente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/radio_card_selector"
+            android:button="@null"
+            android:drawableStart="@android:drawable/btn_radio"
+            android:drawablePadding="16dp"
+            android:padding="20dp"
+            android:text="Excelente\nTodo salió perfecto"
+            android:textColor="@color/radio_text_color" />
+
+        <RadioButton
+            android:id="@+id/rbBien"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/radio_card_selector"
+            android:button="@null"
+            android:buttonTint="@color/design_default_color_primary"
+            android:drawableStart="@android:drawable/btn_radio"
+            android:padding="16dp"
+            android:text="Bien\nSin novedades"
+            android:textColor="@color/radio_text_color"
+            android:textSize="16sp" />
+
+        <RadioButton
+            android:id="@+id/rbRegular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/radio_card_selector"
+            android:button="@null"
+            android:buttonTint="@color/design_default_color_primary"
+            android:drawableStart="@android:drawable/btn_radio"
+            android:padding="16dp"
+            android:text="Regular\nPodria haber sido mejor"
+            android:textColor="@color/radio_text_color"
+            android:textSize="16sp" />
+
+        <RadioButton
+            android:id="@+id/rbMal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/radio_card_selector"
+            android:button="@null"
+            android:buttonTint="@color/design_default_color_primary"
+            android:drawableStart="@android:drawable/btn_radio"
+            android:padding="16dp"
+            android:text="Regular\nFue un mal dia"
+            android:textColor="@color/radio_text_color"
+            android:textSize="16sp" />
+    </RadioGroup>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginTop="32dp"
+        android:text="Ver resumen"
+        android:textAllCaps="false"
+        app:cornerRadius="30dp"
+        android:backgroundTint="#B0BEC5"
+        app:layout_constraintTop_toBottomOf="@+id/radioContenedor"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

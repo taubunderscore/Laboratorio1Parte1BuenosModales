@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">OpcionB</string>
+    <string name="buenos_modales">Buenos modales</string>
+    <string name="como_te_sentis">Como te sentis?</string>
+    <string name="emoji_sonrisa">&#x1F642;</string>
+    <string name="emoji_regular">&#x1F610;</string>
+    <string name="emoji_excelente">&#x1F60A;</string>
+    <string name="emoji_mal">&#x2639;</string>
+    <string name="textoAgradecimiento">Gracias por registrar tu estado de ánimo</string>
+</resources>
