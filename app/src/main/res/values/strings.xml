@@ -8,4 +8,6 @@
     <string name="emoji_mal">&#x2639;</string>
     <string name="textoAgradecimiento">Gracias por registrar tu estado de ánimo</string>
     <string name="volver">Resumen de sentimientos\n</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

@@ -44,6 +44,7 @@ dependencies {
     implementation(libs.material)
     implementation("androidx.activity:activity-ktx:1.9.3")  // ← versión fija, no 1.13.0
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.activity)
     // Quitá esta línea, no la necesitás con viewBinding:
     // implementation(libs.androidx.databinding.runtime)
     testImplementation(libs.junit)
