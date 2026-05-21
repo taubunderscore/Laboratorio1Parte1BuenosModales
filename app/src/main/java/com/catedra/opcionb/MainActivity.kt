@@ -1,61 +1,52 @@
 package com.catedra.opcionb
 
-import android.content.Intent
 import android.os.Bundle
-import android.widget.RadioButton
-import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.catedra.opcionb.databinding.ActivityMainBinding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 
-class MainActivity : AppCompatActivity() {
-
-    // Usamos el delegado lazy para asegurar que el binding se inicialice correctamente
-    private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
-
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge() // Habilita el diseño de pantalla completa de borde a borde
 
-        // 1. Forzamos el modo de pantalla completa antes de setear la vista
-        enableEdgeToEdge()
+        setContent {
+            // Ponemos el contenedor de estado principal aquí
+            var pantallaActual by remember { mutableStateOf<Pantalla>(Pantalla.Principal) }
+            var sentimiento by remember { mutableStateOf("") }
 
-        // 2. Usamos el root del binding inflado por el lazy
-        setContentView(binding.root)
-
-        // 3. Manejo de Insets (Asegurate de que el ID del ConstraintLayout sea 'main')
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
-
-        // 4. Configuración del Botón
-        binding.button.setOnClickListener {
-            // Obtenemos el ID del RadioGroup
-            val selectedId = binding.radioContenedor.checkedRadioButtonId
-
-            if (selectedId != -1) {
-                // Buscamos el RadioButton físicamente
-                val radioButton = findViewById<RadioButton>(selectedId)
-
-                // Extraemos el texto base (antes del salto de línea)
-                val textoBruto = radioButton.text.toString()
-                val sentimiento = if (textoBruto.contains("\n")) {
-                    textoBruto.split("\n")[0]
-                } else {
-                    textoBruto
+            Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                // El motor de navegación: un simple "when" que reacciona al estado
+                when (val pantalla = pantallaActual) {
+                    is Pantalla.Principal -> {
+                        PantallaPrincipal(
+                            sentimientoSeleccionado = sentimiento,
+                            onSentimientoCambia = { nuevoSentimiento ->
+                                sentimiento = nuevoSentimiento
+                            },
+                            onVerResumen = {
+                                // Navegamos cambiando el estado y pasándole el dato
+                                pantallaActual = Pantalla.Detalle(sentimiento)
+                            },
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                    }
+                    is Pantalla.Detalle -> {
+                        PantallaDetalle(
+                            sentimiento = pantalla.sentimiento,
+                            onVolver = {
+                                // Volvemos cambiando el estado a la pantalla inicial
+                                pantallaActual = Pantalla.Principal
+                            },
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                    }
                 }
-
-                // Disparamos el Intent
-                val intent = Intent(this, ResumenActivity::class.java).apply {
-                    putExtra("INPUT_SENTIMIENTO", sentimiento)
-                }
-                startActivity(intent)
-
-            } else {
-                Toast.makeText(this, "Por favor, seleccioná una opción", Toast.LENGTH_SHORT).show()
             }
         }
     }
